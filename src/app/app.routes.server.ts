@@ -1,8 +1,10 @@
-import { RenderMode, ServerRoute } from '@angular/ssr';
+import { ApplicationConfig } from '@angular/core';
+import { provideServerRendering } from '@angular/platform-server';
+import { appConfig } from './app.config';
 
-export const serverRoutes: ServerRoute[] = [
-  {
-    path: '**',
-    renderMode: RenderMode.Prerender
-  }
-];
+export const serverConfig: ApplicationConfig = {
+  providers: [
+    ...(appConfig.providers ?? []),
+    provideServerRendering()
+  ]
+};
